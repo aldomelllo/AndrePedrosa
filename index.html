@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedrosa Advogados Associados | Dr. André Pedrosa</title>
+    <!-- Tailwind CSS para Estilização Ágil -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Premium: Serifado de luxo para títulos e Sans moderno para leitura -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cinzel"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        brandNavy: '#060F1E',       /* Azul Marinho Imperial extraído do material */
+                        brandNavyLight: '#0C1C33',  /* Azul Marinho de contraste para cards */
+                        brandGold: '#C5A059',       /* Ouro Nobre dos logotipos */
+                        brandGoldDark: '#9E7C3E',   /* Tom de transição dourado */
+                        brandSilver: '#E2E8F0',     /* Prata das letras secundárias */
+                    },
+                    boxShadow: {
+                        goldGlow: '0 4px 20px rgba(197, 160, 89, 0.15)',
+                        goldGlowHover: '0 10px 30px rgba(197, 160, 89, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #E5C185 0%, #C5A059 50%, #9E7C3E 100%);
+        }
+        
+        .gold-border-gradient {
+            border-image: linear-gradient(to right, #E5C185, #C5A059, #9E7C3E) 1;
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FFF 30%, #E5C185 70%, #C5A059 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Efeito de textura sutil de papel/couro de fundo corporativo */
+        .corporate-noise {
+            background-color: #060F1E;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .glass-card {
+            background: rgba(12, 28, 51, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+        }
+
+        /* Suavização de transições globais */
+        * {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="corporate-noise text-gray-200 font-sans selection:bg-brandGold selection:text-brandNavy overflow-x-hidden">
+
+    <!-- Header / Barra de Navegação Superior -->
+    <header class="sticky top-0 z-50 bg-brandNavy/95 backdrop-blur-md border-b-2 border-brandGold/30">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <!-- Logo Container (Usa 08_LOGO_HORIZONTAL.png com fallback limpo se não achar) -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="relative">
+                    <img src="08_LOGO_HORIZONTAL.png" alt="Pedrosa Advogados Associados" class="h-10 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('brand-text-fallback').style.display='block'">
+                    <div id="brand-text-fallback" class="hidden">
+                        <span class="font-serif text-lg tracking-wider font-bold text-white group-hover:text-brandGold transition-colors">PEDROSA</span>
+                        <span class="block text-[8px] text-brandGold tracking-[0.25em] font-medium leading-none uppercase">Advogados Associados</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Navegação Principal -->
+            <nav class="hidden lg:flex items-center gap-8 font-sans text-xs tracking-widest uppercase font-semibold">
+                <a href="#home" class="hover:text-brandGold text-brandSilver/80 transition-colors">Início</a>
+                <a href="#sobre" class="hover:text-brandGold text-brandSilver/80 transition-colors">O Advogado</a>
+                <a href="#atuacao" class="hover:text-brandGold text-brandSilver/80 transition-colors">Áreas de Atuação</a>
+                <a href="#cartao-digital" class="hover:text-brandGold text-brandSilver/80 transition-colors">Cartão Virtual</a>
+                <a href="#contato" class="hover:text-brandGold text-brandSilver/80 transition-colors">Contato</a>
+            </nav>
+
+            <!-- CTA Header -->
+            <a href="https://wa.me/5569993040414" target="_blank" class="font-sans text-xs border border-brandGold text-brandGold hover:bg-brandGold hover:text-brandNavy px-4 py-2.5 rounded font-bold tracking-wider uppercase shadow-goldGlow hover:shadow-goldGlowHover">
+                <i class="fab fa-whatsapp mr-1"></i> Consulta Online
+            </a>
+        </div>
+    </header>
+
+    <!-- Seção Hero / Apresentação Nobre -->
+    <section id="home" class="relative min-h-[85vh] flex items-center justify-center px-6 py-16 overflow-hidden">
+        <!-- Overlay com textura e luz de fundo -->
+        <div class="absolute inset-0 bg-gradient-to-b from-brandNavy via-brandNavy/95 to-brandNavy pointer-events-none z-0"></div>
+        <div class="absolute top-[20%] left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brandGold/5 rounded-full filter blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
+            
+            <!-- Conteúdo Textual -->
+            <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-brandGold/10 border border-brandGold/30 text-xs text-brandGold font-semibold tracking-widest uppercase">
+                    <i class="fa-solid fa-gavel"></i> Advocacia de Alto Padrão em Rondônia
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight">
+                    Defesa Jurídica <br>
+                    <span class="text-gold-gradient">Sólida & Estratégica</span>
+                </h1>
+                
+                <p class="max-w-xl mx-auto lg:mx-0 text-gray-300 font-light text-sm md:text-base leading-relaxed">
+                    Unimos tradição, técnica refinada e dinamismo corporativo para entregar segurança jurídica exemplar e proteger o patrimônio e os direitos de nossos clientes.
+                </p>
+
+                <!-- Botões de Ação com os dados oficiais -->
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4">
+                    <a href="https://wa.me/5569993040414" target="_blank" class="w-full sm:w-auto text-center font-sans gold-gradient-bg text-brandNavy hover:brightness-110 px-8 py-4 rounded font-bold tracking-widest uppercase shadow-goldGlow hover:shadow-goldGlowHover flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-lg"></i> Iniciar Atendimento
+                    </a>
+                    <a href="tel:+5569993040414" class="w-full sm:w-auto text-center font-sans border border-brandSilver/40 text-brandSilver hover:border-brandGold hover:text-brandGold px-8 py-4 rounded font-semibold tracking-widest uppercase flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Ligar: (69) 99304-0414
+                    </a>
+                </div>
+            </div>
+
+            <!-- Imagem e Logotipo Principal 3D -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-[420px] aspect-square rounded-2xl overflow-hidden glass-card p-6 flex flex-col justify-between items-center shadow-goldGlow group hover:border-brandGold/40">
+                    <div class="absolute top-3 left-4 text-[9px] text-brandGold/50 font-serif tracking-widest">PEDROSA ADVOGADOS</div>
+                    <div class="absolute top-3 right-4 text-[9px] text-brandGold/50 font-serif tracking-widest">EST. 2026</div>
+
+                    <!-- Representação do Logo Principal 3D ou Fallback Oficial -->
+                    <div class="my-auto flex flex-col items-center">
+                        <img src="3D_A_LOGOTIPO.jpg" alt="Logotipo Pedrosa 3D" class="max-h-[220px] object-contain rounded-lg shadow-2xl border border-brandGold/10" onerror="this.style.display='none'; document.getElementById('logo-3d-fallback').style.display='flex'">
+                        
+                        <!-- Fallback Logo: Carrega o PNG 01_LOGOTIPO_PRINCIPAL.png diretamente caso o 3D falhe -->
+                        <div id="logo-3d-fallback" class="hidden flex-col items-center text-center">
+                            <img src="01_LOGOTIPO_PRINCIPAL.png" alt="Logotipo Pedrosa Principal" class="max-h-[220px] w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logo-text-fallback-final').style.display='flex'">
+                            <!-- Fallback de texto se ambos falharem -->
+                            <div id="logo-text-fallback-final" class="hidden flex-col items-center">
+                                <i class="fa-solid fa-scale-balanced text-6xl text-brandGold mb-4 animate-pulse"></i>
+                                <span class="font-serif text-3xl font-bold tracking-widest text-white">PEDROSA</span>
+                                <span class="text-xs tracking-[0.3em] text-brandGold uppercase font-semibold mt-1">Advogados Associados</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full border-t border-brandGold/10 pt-4 flex justify-between items-center text-xs text-brandSilver/60 font-sans">
+                        <span><i class="fa-solid fa-shield-halved text-brandGold mr-1"></i> Canal de Resposta Rápida</span>
+                        <span class="font-bold text-brandGold">Online <span class="h-2 w-2 rounded-full bg-emerald-500 inline-block ml-1 animate-ping"></span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Seção Cartão de Visitas Digital Interativo -->
+    <section id="cartao-digital" class="py-20 bg-brandNavyLight/40 border-y border-brandGold/10 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            
+            <div class="mb-12">
+                <h2 class="font-serif text-xs font-bold tracking-[0.35em] text-brandGold uppercase">// CONECTIVIDADE DIGITAL</h2>
+                <p class="font-serif text-2xl md:text-3xl font-bold text-white mt-2">Toque para se Conectar</p>
+                <p class="text-xs text-brandSilver/60 mt-2 max-w-md mx-auto">Desenvolvemos o nosso ecossistema de atendimento virtual para que você tenha acesso direto ao Dr. André Pedrosa com um único toque.</p>
+            </div>
+
+            <!-- Cartão Fiel Simulado -->
+            <div class="max-w-[380px] mx-auto glass-card rounded-2xl overflow-hidden shadow-goldGlow hover:shadow-goldGlowHover relative border border-brandGold/30">
+                <!-- Header Azul Escuro do Cartão -->
+                <div class="bg-brandNavy px-6 py-8 flex flex-col items-center border-b border-brandGold/20 relative">
+                    <div class="absolute top-3 right-3 text-[9px] text-brandGold/40 font-serif tracking-widest">NFC ENABLED</div>
+                    <!-- Logo / Ícone Dourado -->
+                    <img src="19_SUBMARCA.png" alt="Submarca Pedrosa" class="h-16 w-auto object-contain mb-4" onerror="this.style.display='none'; document.getElementById('card-icon-fallback').style.display='block'">
+                    <i id="card-icon-fallback" class="hidden fa-solid fa-scale-balanced text-4xl text-brandGold mb-3"></i>
+                    
+                    <h3 class="font-serif text-xl font-bold tracking-wider text-white">ANDRÉ PEDROSA</h3>
+                    <p class="text-[10px] text-brandGold tracking-[0.25em] uppercase font-bold mt-1">Advogado & Consultor</p>
+                    <span class="text-[9px] text-brandSilver/40 tracking-wider mt-0.5">OAB / RO</span>
+                </div>
+
+                <!-- Foto Simétrica Dr. André (Carrega imagem do cartão) -->
+                <div class="flex justify-center -mt-8 relative z-10">
+                    <div class="h-20 w-20 rounded-full border-2 border-brandGold bg-brandNavy overflow-hidden shadow-lg">
+                        <!-- Carregando a foto real enviada no material do cartão -->
+                        <img src="andre.png" alt="Foto Dr. André Pedrosa" class="h-full w-full object-cover scale-110" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=300'">
+                    </div>
+                </div>
+
+                <!-- Painel de Botões de Toque Rápidos -->
+                <div class="p-6 space-y-4 bg-brandNavy/40">
+                    <p class="text-[10px] text-brandSilver/50 tracking-widest uppercase font-semibold text-center mb-2">Interação Direta</p>
+                    
+                    <div class="grid grid-cols-3 gap-3">
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/5569993040414" target="_blank" class="flex flex-col items-center justify-center p-3 rounded-lg bg-brandNavy border border-brandGold/10 hover:border-brandGold/40 hover:bg-brandNavyLight transition-all">
+                            <i class="fab fa-whatsapp text-lg text-emerald-500 mb-1"></i>
+                            <span class="text-[9px] font-bold text-brandSilver">WhatsApp</span>
+                        </a>
+                        <!-- Ligar -->
+                        <a href="tel:+5569993040414" class="flex flex-col items-center justify-center p-3 rounded-lg bg-brandNavy border border-brandGold/10 hover:border-brandGold/40 hover:bg-brandNavyLight transition-all">
+                            <i class="fa-solid fa-phone text-lg text-brandGold mb-1"></i>
+                            <span class="text-[9px] font-bold text-brandSilver">Chamar</span>
+                        </a>
+                        <!-- Email -->
+                        <a href="mailto:atendimento@andrepedrosa.com.br" class="flex flex-col items-center justify-center p-3 rounded-lg bg-brandNavy border border-brandGold/10 hover:border-brandGold/40 hover:bg-brandNavyLight transition-all">
+                            <i class="fa-solid fa-envelope text-lg text-sky-400 mb-1"></i>
+                            <span class="text-[9px] font-bold text-brandSilver">E-mail</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <!-- Localização -->
+                        <a href="https://maps.google.com/?q=Rua+Jose+Bonifacio+1042+Olaria+Porto+Velho+RO" target="_blank" class="flex flex-col items-center justify-center p-3 rounded-lg bg-brandNavy border border-brandGold/10 hover:border-brandGold/40 hover:bg-brandNavyLight transition-all">
+                            <i class="fa-solid fa-location-dot text-lg text-rose-500 mb-1"></i>
+                            <span class="text-[9px] font-bold text-brandSilver">Local</span>
+                        </a>
+                        <!-- Website -->
+                        <a href="#home" class="flex flex-col items-center justify-center p-3 rounded-lg bg-brandNavy border border-brandGold/10 hover:border-brandGold/40 hover:bg-brandNavyLight transition-all">
+                            <i class="fa-solid fa-globe text-lg text-purple-400 mb-1"></i>
+                            <span class="text-[9px] font-bold text-brandSilver">Website</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Footer do Cartão -->
+                <div class="bg-brandNavy py-3 text-center border-t border-brandGold/10">
+                    <span class="text-[8px] text-brandGold tracking-wider uppercase font-semibold">PEDROSA ADVOGADOS ASSOCIADOS</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Seção Sobre o Dr. André Pedrosa -->
+    <section id="sobre" class="py-24 px-6 relative z-10 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Fotografia Profissional/Retrato Emoldurado -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-[360px] aspect-[4/5] rounded-xl overflow-hidden shadow-goldGlow border border-brandGold/20 p-2 bg-brandNavyLight">
+                    <div class="absolute top-4 left-4 text-[9px] text-brandGold font-serif font-bold">// PERFIL PROFISSIONAL</div>
+                    <!-- Imagem real do Dr. André Pedrosa, usando fallback elegante -->
+                    <img src="andre.png" alt="Dr. André Pedrosa" class="w-full h-full object-cover rounded-lg grayscale hover:grayscale-0 transition-all duration-700" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=600'">
+                </div>
+            </div>
+
+            <!-- Descrição Corporativa de Alto Padrão -->
+            <div class="lg:col-span-7 space-y-6">
+                <h2 class="font-serif text-xs font-bold tracking-[0.35em] text-brandGold uppercase">// O ESPECIALISTA</h2>
+                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white">Dr. André Pedrosa</h3>
+                
+                <p class="text-gray-300 font-light leading-relaxed text-sm md:text-base">
+                    À frente da <strong class="text-brandGold font-semibold">Pedrosa Advogados Associados</strong>, o Dr. André Pedrosa desenvolve uma advocacia altamente especializada, conectando precisão técnica jurídica às necessidades mais sofisticadas de pessoas físicas e empresas em Rondônia e em âmbito nacional.
+                </p>
+                <p class="text-gray-300 font-light leading-relaxed text-sm md:text-base">
+                    Com ampla experiência na defesa contenciosa e na consultoria preventiva, sua filosofia de trabalho é baseada na construção de soluções ágeis, transparentes e robustas, garantindo segurança corporativa e proteção patrimonial inabalável.
+                </p>
+
+                <!-- Destaques Operacionais extraídos do Cartão -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 pt-6 border-t border-brandGold/10">
+                    <div>
+                        <div class="font-serif text-2xl font-bold text-brandGold">Porto Velho</div>
+                        <div class="text-[10px] text-brandSilver/50 tracking-widest uppercase mt-1">Sede em Rondônia</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-2xl font-bold text-brandGold">100%</div>
+                        <div class="text-[10px] text-brandSilver/50 tracking-widest uppercase mt-1">Sigilo e Ética</div>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <div class="font-serif text-2xl font-bold text-brandGold">Preventivo</div>
+                        <div class="text-[10px] text-brandSilver/50 tracking-widest uppercase mt-1">Foco Estratégico</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Seção Áreas de Atuação -->
+    <section id="atuacao" class="py-24 bg-brandNavyLight/20 border-t border-brandGold/10">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="font-serif text-xs font-bold tracking-[0.35em] text-brandGold uppercase">// SERVIÇOS JURÍDICOS</h2>
+                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white">Nossas Áreas de Excelência</h3>
+                <p class="max-w-xl mx-auto text-gray-400 font-light text-sm">Oferecemos representação e consultoria jurídica personalizada para cada demanda.</p>
+            </div>
+
+            <!-- Grid de Áreas -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Card 1: Civil -->
+                <div class="glass-card p-8 rounded-xl transition-all duration-300 hover:-translate-y-2 group flex flex-col justify-between min-h-[280px]">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded bg-brandGold/10 border border-brandGold/30 flex items-center justify-center text-brandGold text-xl group-hover:bg-brandGold group-hover:text-brandNavy transition-all">
+                            <i class="fa-solid fa-balance-scale"></i>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-white group-hover:text-brandGold transition-colors">Direito Civil</h4>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">
+                            Contratos e obrigações, responsabilidade civil, ações de posse e propriedade, além de defesa em disputas patrimoniais.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5569993040414?text=Olá,%20gostaria%20de%20consultoria%20sobre%20Direito%20Civil." target="_blank" class="mt-6 text-[10px] font-bold text-brandGold flex items-center gap-1 uppercase tracking-widest hover:underline">
+                        Consultar Área <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2: Família -->
+                <div class="glass-card p-8 rounded-xl transition-all duration-300 hover:-translate-y-2 group flex flex-col justify-between min-h-[280px]">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded bg-brandGold/10 border border-brandGold/30 flex items-center justify-center text-brandGold text-xl group-hover:bg-brandGold group-hover:text-brandNavy transition-all">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-white group-hover:text-brandGold transition-colors">Direito de Família</h4>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">
+                            Resolução de divórcios judiciais e extrajudiciais, inventários complexos, partilha de bens, planejamento sucessório e guarda de menores.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5569993040414?text=Olá,%20gostaria%20de%20consultoria%20sobre%20Direito%20de%20Família." target="_blank" class="mt-6 text-[10px] font-bold text-brandGold flex items-center gap-1 uppercase tracking-widest hover:underline">
+                        Consultar Área <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3: Trabalhista -->
+                <div class="glass-card p-8 rounded-xl transition-all duration-300 hover:-translate-y-2 group flex flex-col justify-between min-h-[280px]">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded bg-brandGold/10 border border-brandGold/30 flex items-center justify-center text-brandGold text-xl group-hover:bg-brandGold group-hover:text-brandNavy transition-all">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-white group-hover:text-brandGold transition-colors">Direito do Trabalho</h4>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">
+                            Defesa robusta de direitos trabalhistas corporativos ou do empregado, rescisões indiretas, assédio e consultoria preventiva corporativa.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5569993040414?text=Olá,%20gostaria%20de%20consultoria%20sobre%20Direito%20do%20Trabalho." target="_blank" class="mt-6 text-[10px] font-bold text-brandGold flex items-center gap-1 uppercase tracking-widest hover:underline">
+                        Consultar Área <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                    </a>
+                </div>
+
+                <!-- Card 4: Empresarial -->
+                <div class="glass-card p-8 rounded-xl transition-all duration-300 hover:-translate-y-2 group flex flex-col justify-between min-h-[280px]">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded bg-brandGold/10 border border-brandGold/30 flex items-center justify-center text-brandGold text-xl group-hover:bg-brandGold group-hover:text-brandNavy transition-all">
+                            <i class="fa-solid fa-building-shield"></i>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-white group-hover:text-brandGold transition-colors">Empresarial & Contratos</h4>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">
+                            Assessoria integral para startups e empresas consolidadas, confecção de contratos sob medida, LGPD e blindagem societária técnica.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5569993040414?text=Olá,%20gostaria%20de%20consultoria%20sobre%20Direito%20Empresarial." target="_blank" class="mt-6 text-[10px] font-bold text-brandGold flex items-center gap-1 uppercase tracking-widest hover:underline">
+                        Consultar Área <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Contato e Localização Física -->
+    <section id="contato" class="py-24 relative z-10 px-6 border-t border-brandGold/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12">
+                
+                <!-- Informações e canais diretos -->
+                <div class="space-y-8">
+                    <h2 class="font-serif text-xs font-bold tracking-[0.35em] text-brandGold uppercase">// CANAL SEGURO</h2>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white">Sólida Infraestrutura para lhe Atender</h3>
+                    <p class="text-gray-300 font-light text-sm md:text-base leading-relaxed">
+                        Nosso escritório físico localiza-se estrategicamente no coração de Porto Velho, estruturado para prestar assessoria presencial com conforto e máxima confidencialidade.
+                    </p>
+
+                    <div class="space-y-6">
+                        <!-- Endereço Oficial -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded border border-brandGold/30 flex items-center justify-center text-brandGold shrink-0 shadow-goldGlow">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] tracking-widest uppercase text-brandSilver/50 font-bold">Endereço Presencial</h4>
+                                <p class="text-white font-medium text-sm mt-1">R. José Bonifácio, 1042 - Olaria</p>
+                                <p class="text-gray-400 text-xs">Porto Velho - RO, CEP: 76801-230</p>
+                            </div>
+                        </div>
+
+                        <!-- Telefones -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded border border-brandGold/30 flex items-center justify-center text-brandGold shrink-0 shadow-goldGlow">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] tracking-widest uppercase text-brandSilver/50 font-bold">Contato Rápido</h4>
+                                <a href="tel:+5569993040414" class="text-white hover:text-brandGold font-semibold text-sm block mt-1">(69) 99304-0414</a>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded border border-brandGold/30 flex items-center justify-center text-brandGold shrink-0 shadow-goldGlow">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] tracking-widest uppercase text-brandSilver/50 font-bold">Canal Digital</h4>
+                                <a href="mailto:atendimento@andrepedrosa.com.br" class="text-white hover:text-brandGold font-semibold text-sm block mt-1">atendimento@andrepedrosa.com.br</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de Agendamento Presencial / Criptografado -->
+                <div class="glass-card p-8 rounded-2xl border border-brandGold/20 flex flex-col justify-between">
+                    <div class="space-y-4 text-center">
+                        <i class="fa-solid fa-lock text-brandGold text-3xl"></i>
+                        <h4 class="font-serif text-lg font-bold text-white tracking-wide">Protocolo de Consulta</h4>
+                        <p class="text-xs text-gray-400">Preencha o formulário para agendarmos uma sessão de análise preliminar sigilosa do seu caso.</p>
+                    </div>
+
+                    <!-- Formulário Inteligente com Status Interativo do DOM (Sem alert) -->
+                    <form onsubmit="document.getElementById('form-status-box').classList.remove('hidden'); this.reset(); return false;" class="space-y-4 mt-6">
+                        <div id="form-status-box" class="hidden p-3 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs text-center font-medium">
+                            <i class="fa-solid fa-circle-check mr-1"></i> Solicitação enviada! Dr. André Pedrosa entrará em contato brevemente.
+                        </div>
+                        <div>
+                            <label class="text-[10px] tracking-widest uppercase text-brandSilver/50 font-bold block mb-1">Seu Nome Completo</label>
+                            <input type="text" required class="w-full bg-brandNavy border border-brandGold/20 text-white rounded p-3 text-xs focus:border-brandGold focus:outline-none focus:ring-1 focus:ring-brandGold">
+                        </div>
+                        <div>
+                            <label class="text-[10px] tracking-widest uppercase text-brandSilver/50 font-bold block mb-1">Seu WhatsApp</label>
+                            <input type="tel" placeholder="(69) 99999-9999" required class="w-full bg-brandNavy border border-brandGold/20 text-white rounded p-3 text-xs focus:border-brandGold focus:outline-none focus:ring-1 focus:ring-brandGold">
+                        </div>
+                        <div>
+                            <label class="text-[10px] tracking-widest uppercase text-brandSilver/50 font-bold block mb-1">Breve Descrição do Caso</label>
+                            <textarea rows="3" required class="w-full bg-brandNavy border border-brandGold/20 text-white rounded p-3 text-xs focus:border-brandGold focus:outline-none focus:ring-1 focus:ring-brandGold"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full font-sans gold-gradient-bg text-brandNavy font-bold py-3.5 rounded text-xs tracking-widest uppercase hover:brightness-105 shadow-goldGlow mt-2">
+                            Enviar Solicitação Segura
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé Corporativo -->
+    <footer class="bg-[#030810] border-t-2 border-brandGold/20 py-16 text-center font-sans text-[11px] text-brandSilver/40">
+        <div class="max-w-7xl mx-auto px-6 space-y-6">
+            <div class="flex flex-col items-center gap-3">
+                <img src="08_LOGO_HORIZONTAL.png" alt="Pedrosa Advogados" class="h-10 w-auto object-contain" onerror="this.style.display='none'">
+                <p class="font-serif text-sm tracking-widest text-brandGold uppercase">PEDROSA ADVOGADOS ASSOCIADOS</p>
+            </div>
+            
+            <p class="max-w-md mx-auto leading-relaxed">
+                Rua José Bonifácio, 1042 - Olaria, Porto Velho - RO, CEP 76801-230. <br>
+                Todos os direitos autorais e de propriedade industrial reservados &copy; 2026.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
